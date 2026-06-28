@@ -1,0 +1,81 @@
+/* MediCare Clinic Management System - Week 8 Base Styles (mobile-first) */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Responsive images, per the Week 8 lesson: any image added later
+   (e.g. a doctor's profile photo) automatically scales down on
+   small screens instead of overflowing or forcing horizontal
+   scroll. No <img> tags exist in the system yet, but this rule
+   means none will need extra styling work when one is added. */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f8fb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 16px;          /* keeps content off the screen edge on phones */
+}
+
+/* ---- Base (mobile) styles ---- */
+.hello-box {
+    background: #ffffff;
+    width: 100%;
+    max-width: 500px;
+    padding: 24px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.hello-box h1 {
+    color: #1b6ca8;
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.hello-box p {
+    margin-bottom: 10px;
+    color: #333;
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+.hello-box a {
+    color: #1b6ca8;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.hello-box a:hover {
+    text-decoration: underline;
+}
+
+/* ============================================================
+   TABLET BREAKPOINT (768px and up)
+   ============================================================ */
+@media (min-width: 768px) {
+    .hello-box {
+        padding: 40px;
+    }
+
+    .hello-box h1 {
+        font-size: 26px;
+    }
+
+    .hello-box p {
+        font-size: 15px;
+    }
+}
+

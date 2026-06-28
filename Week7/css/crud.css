@@ -1,0 +1,71 @@
+/* MediCare - Week 5 CRUD List Styles */
+
+.crud-page {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.crud-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.crud-header h1 {
+    font-size: 20px;
+    color: #1b6ca8;
+    margin: 0;
+}
+
+.btn-add {
+    background: #1b6ca8;
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.btn-add:hover {
+    background: #155a8a;
+}
+
+.crud-message {
+    background: #eafaf1;
+    color: #2c7a3e;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+.crud-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    font-size: 13px;
+}
+
+.crud-table th, .crud-table td {
+    border: 1px solid #ddd;
+    padding: 8px 10px;
+    text-align: left;
+}
+
+.crud-table th {
+    background: #f4f6f8;
+    color: #555;
+    font-size: 12px;
+}
+
+.crud-table a {
+    color: #1b6ca8;
+    text-decoration: none;
+}
+
+.crud-table a:hover {
+    text-decoration: underline;
+}

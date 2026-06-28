@@ -1,0 +1,129 @@
+/* ============================================================
+   Week 8 - Task 2: Responsive Product Showcase Styles
+   Mobile-first, built with CSS Grid as the lesson requires.
+   Breakpoints: mobile (base) -> tablet (768px) -> desktop (1024px),
+   matching the lesson's "Desktop: multiple per row, Tablet: fewer
+   per row, Mobile: single column" expected output exactly.
+   ============================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f8fb;
+    padding: 16px;
+}
+
+/* ---- Base (mobile) styles ---- */
+.showcase-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.showcase-header h1 {
+    color: #1b6ca8;
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+.showcase-header p {
+    color: #666;
+    font-size: 13px;
+}
+
+/* CSS Grid, mobile-first: a single column on small screens.
+   This is the lesson's "Mobile: single product per row" outcome,
+   achieved with the SAME grid-template-columns rule used at every
+   breakpoint - auto-fit naturally collapses to 1 column when the
+   container is too narrow for a second 260px-minimum card. */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.card {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    padding: 16px;
+    text-align: center;
+}
+
+.card img {
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+.card h2 {
+    font-size: 15px;
+    color: #1b6ca8;
+    margin-bottom: 8px;
+}
+
+.card-desc {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.card-price {
+    font-size: 15px;
+    font-weight: bold;
+    color: #2c7a3e;
+}
+
+
+/* ============================================================
+   TABLET BREAKPOINT (768px and up)
+   The auto-fit grid above already starts showing 2 columns once
+   there's enough width for two 260px cards plus the gap - this
+   media query just gives the page a bit more outer breathing room.
+   ============================================================ */
+@media (min-width: 768px) {
+    body {
+        padding: 30px;
+    }
+
+    .showcase-header h1 {
+        font-size: 24px;
+    }
+
+    .showcase-header p {
+        font-size: 14px;
+    }
+
+    .cards {
+        gap: 20px;
+    }
+}
+
+
+/* ============================================================
+   DESKTOP BREAKPOINT (1024px and up)
+   At this width, auto-fit naturally fits 4 cards per row given
+   the 260px minimum and the 1100px max container width - matching
+   the lesson's "Desktop: multiple products per row" requirement.
+   ============================================================ */
+@media (min-width: 1024px) {
+    .card h2 {
+        font-size: 16px;
+    }
+
+    .card-desc {
+        font-size: 14px;
+    }
+}

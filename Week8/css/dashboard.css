@@ -1,0 +1,178 @@
+/* ============================================================
+   MediCare - Week 8 Dashboard Layout Styles
+   Rewritten MOBILE-FIRST: every rule below this comment block
+   targets small phone screens by default. Media queries further
+   down ADD layout changes for tablets (768px+) and
+   laptops/desktops (1024px+) - we never write a desktop layout
+   first and shrink it, per the Week 8 lesson's mobile-first
+   workflow: Mobile -> Tablet -> Laptop -> Desktop.
+   ============================================================ */
+
+/* ---- Base (mobile) styles ---- */
+.dashboard-layout {
+    display: flex;
+    flex-direction: column;      /* stacked: sidebar on top, content below */
+    width: 100%;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 0;            /* full-bleed on small screens looks cleaner */
+    overflow: hidden;
+}
+
+.sidebar {
+    width: 100%;                 /* full width instead of a fixed side column */
+    background: #f4f6f8;
+    border-right: none;
+    border-bottom: 1px solid #ddd;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: row;          /* nav items run horizontally on mobile */
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.sidebar .brand {
+    font-weight: bold;
+    font-size: 15px;
+    color: #1b6ca8;
+    margin: 0 12px 0 0;
+    width: 100%;                  /* brand takes its own row on mobile */
+}
+
+.sidebar .nav-item {
+    display: inline-block;
+    font-size: 13px;
+    color: #555;
+    text-decoration: none;
+    padding: 7px 10px;
+    border-radius: 6px;
+}
+
+.sidebar .nav-item:hover {
+    background: #e8eef2;
+}
+
+.sidebar .nav-item.active {
+    background: #dceefc;
+    color: #1b6ca8;
+    font-weight: bold;
+}
+
+.dashboard-content {
+    flex: 1;
+    padding: 18px 16px;
+    min-width: 0;                 /* prevents table/content overflow on narrow screens */
+}
+
+.dashboard-content h1 {
+    font-size: 17px;
+    margin: 0 0 16px;
+    color: #1b6ca8;
+}
+
+.dashboard-content h2 {
+    font-size: 14px;
+    margin: 0 0 10px;
+    color: #333;
+}
+
+/* Stat cards stack in a single column on mobile - matches the
+   lesson's "one column on a smartphone" example exactly. */
+.stats-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: #f4f6f8;
+    border-radius: 8px;
+    padding: 14px;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #777;
+    margin: 0 0 4px;
+}
+
+.stat-value {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0;
+    color: #222;
+}
+
+
+/* ============================================================
+   TABLET BREAKPOINT (768px and up)
+   Matches the Week 8 lesson's breakpoint table: 768-1023px.
+   Sidebar becomes a real side column again, and stat cards move
+   into a 3-column row ("two columns on a tablet" guidance is the
+   minimum - 3 fits comfortably once the column is this wide).
+   ============================================================ */
+@media (min-width: 768px) {
+    .dashboard-layout {
+        flex-direction: row;
+        margin: 24px auto;
+        border-radius: 10px;
+        max-width: 900px;
+    }
+
+    .sidebar {
+        width: 170px;
+        flex-direction: column;
+        align-items: stretch;
+        border-right: 1px solid #ddd;
+        border-bottom: none;
+        padding: 20px 14px;
+    }
+
+    .sidebar .brand {
+        margin: 0 0 18px;
+    }
+
+    .sidebar .nav-item {
+        display: block;
+        margin-bottom: 3px;
+    }
+
+    .dashboard-content {
+        padding: 22px 24px;
+    }
+
+    .dashboard-content h1 {
+        font-size: 18px;
+    }
+
+    .stats-row {
+        flex-direction: row;
+    }
+
+    .stat-card {
+        flex: 1;
+    }
+}
+
+
+/* ============================================================
+   DESKTOP BREAKPOINT (1024px and up)
+   Matches the lesson's "Laptops: 1024-1439px" entry. Mostly just
+   gives the layout more breathing room at wider widths.
+   ============================================================ */
+@media (min-width: 1024px) {
+    .dashboard-layout {
+        max-width: 1000px;
+    }
+
+    .sidebar {
+        width: 180px;
+    }
+
+    .stat-value {
+        font-size: 22px;
+    }
+}

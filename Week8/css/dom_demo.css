@@ -1,0 +1,134 @@
+/* ============================================================
+   MediCare - Week 8 DOM Demo Styles (mobile-first)
+   Originally written in Week 3; revisited here so this practice
+   page follows the same mobile-first pattern as the rest of the
+   site instead of being the one page left on fixed pixel margins.
+   ============================================================ */
+
+/* ---- Base (mobile) styles ---- */
+.demo-page {
+    width: 100%;
+    margin: 16px auto;
+    padding: 0 16px;
+    box-sizing: border-box;
+}
+
+.demo-page h1 {
+    color: #1b6ca8;
+    font-size: 18px;
+}
+
+.demo-page .intro {
+    color: #555;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.demo-block {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.demo-block h2 {
+    font-size: 14px;
+    margin-top: 0;
+    margin-bottom: 12px;
+    color: #333;
+}
+
+.demo-block button {
+    padding: 9px 14px;        /* slightly taller - easier to tap on a phone */
+    margin-right: 8px;
+    margin-bottom: 8px;
+    background: #1b6ca8;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.demo-block button:hover {
+    background: #155a8a;
+}
+
+/* Dynamic menu - hidden by default, JS toggles this class */
+.dynamic-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 10px;
+    background: #f4f6f8;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.dynamic-menu a {
+    color: #1b6ca8;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 6px 4px;          /* taller tap target on mobile */
+}
+
+.hidden {
+    display: none;
+}
+
+#buttonMessage {
+    font-size: 13px;
+    color: #2c7a3e;
+    min-height: 18px;
+}
+
+.preview-box {
+    margin-top: 10px;
+    padding: 12px;
+    background: #f4f6f8;
+    border-radius: 6px;
+    min-height: 30px;
+    word-wrap: break-word;     /* long typed text wraps instead of overflowing */
+}
+
+#previewInput {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    margin-top: 6px;
+    font-size: 14px;           /* >=16px avoids iOS auto-zoom, kept at 14 to match other inputs */
+}
+
+
+/* ============================================================
+   TABLET BREAKPOINT (768px and up)
+   ============================================================ */
+@media (min-width: 768px) {
+    .demo-page {
+        max-width: 600px;
+        padding: 0 20px;
+    }
+
+    .demo-page h1 {
+        font-size: 20px;
+    }
+
+    .demo-page .intro {
+        font-size: 14px;
+        margin-bottom: 24px;
+    }
+
+    .demo-block {
+        padding: 18px;
+        margin-bottom: 20px;
+    }
+
+    .demo-block h2 {
+        font-size: 15px;
+    }
+}
+

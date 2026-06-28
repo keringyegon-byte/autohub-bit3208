@@ -1,0 +1,147 @@
+/* ============================================================
+   Week 8 - Task 1: Responsive Profile Page Styles
+   Mobile-first: base rules target phones, then @media adds
+   layout changes for tablets (768px+) and desktops (1024px+).
+   ============================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f8fb;
+    padding: 16px;
+}
+
+/* ---- Base (mobile) styles ---- */
+.profile-card {
+    background: #fff;
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+}
+
+/* Flexbox header: photo and name stack vertically on mobile,
+   matching the lesson's "Mobile -> single column" guidance. */
+.profile-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.profile-photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #1b6ca8;
+}
+
+.profile-name-block h1 {
+    color: #1b6ca8;
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+.profile-title {
+    color: #777;
+    font-size: 13px;
+}
+
+.profile-section {
+    margin-bottom: 18px;
+}
+
+.profile-section h2 {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 4px;
+}
+
+.profile-section p {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.6;
+}
+
+.contact-list {
+    list-style: none;
+    font-size: 14px;
+    color: #444;
+}
+
+.contact-list li {
+    margin-bottom: 6px;
+}
+
+
+/* ============================================================
+   TABLET BREAKPOINT (768px and up)
+   Header switches from stacked to side-by-side using Flexbox's
+   flex-direction: row, matching the lesson's media query example.
+   ============================================================ */
+@media (min-width: 768px) {
+    body {
+        padding: 30px;
+    }
+
+    .profile-card {
+        padding: 32px;
+    }
+
+    .profile-header {
+        flex-direction: row;
+        text-align: left;
+        gap: 24px;
+    }
+
+    .profile-photo {
+        width: 140px;
+        height: 140px;
+    }
+
+    .profile-name-block h1 {
+        font-size: 24px;
+    }
+
+    .profile-section h2 {
+        font-size: 16px;
+    }
+}
+
+
+/* ============================================================
+   DESKTOP BREAKPOINT (1024px and up)
+   ============================================================ */
+@media (min-width: 1024px) {
+    .profile-card {
+        max-width: 800px;
+        padding: 40px;
+    }
+
+    .profile-photo {
+        width: 160px;
+        height: 160px;
+    }
+
+    .profile-name-block h1 {
+        font-size: 26px;
+    }
+}

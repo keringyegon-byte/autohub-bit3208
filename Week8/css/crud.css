@@ -1,0 +1,117 @@
+/* ============================================================
+   MediCare - Week 8 CRUD List Styles (mobile-first)
+   ============================================================ */
+
+/* ---- Base (mobile) styles ---- */
+.crud-page {
+    width: 100%;
+    margin: 0 auto;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+.crud-header {
+    display: flex;
+    flex-direction: column;       /* title and button stack on mobile */
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.crud-header h1 {
+    font-size: 18px;
+    color: #1b6ca8;
+    margin: 0;
+}
+
+.btn-add {
+    background: #1b6ca8;
+    color: #fff;
+    text-decoration: none;
+    padding: 9px 14px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.btn-add:hover {
+    background: #155a8a;
+}
+
+.crud-message {
+    background: #eafaf1;
+    color: #2c7a3e;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+/* Tables don't reflow well on narrow screens no matter how you
+   style them - the standard, lesson-aligned fix (per "Testing
+   Responsive Websites" / avoiding horizontal page overflow) is
+   to let the TABLE scroll sideways inside its own wrapper, while
+   the rest of the page stays put. */
+.crud-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.crud-table {
+    width: 100%;
+    min-width: 600px;             /* forces horizontal scroll instead of squashing columns unreadably */
+    border-collapse: collapse;
+    background: #fff;
+    font-size: 13px;
+}
+
+.crud-table th, .crud-table td {
+    border: 1px solid #ddd;
+    padding: 8px 10px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.crud-table th {
+    background: #f4f6f8;
+    color: #555;
+    font-size: 12px;
+}
+
+.crud-table a {
+    color: #1b6ca8;
+    text-decoration: none;
+}
+
+.crud-table a:hover {
+    text-decoration: underline;
+}
+
+
+/* ============================================================
+   TABLET BREAKPOINT (768px and up)
+   ============================================================ */
+@media (min-width: 768px) {
+    .crud-page {
+        max-width: 900px;
+        padding: 24px 20px;
+    }
+
+    .crud-header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .crud-header h1 {
+        font-size: 20px;
+    }
+
+    .crud-table {
+        min-width: 0;              /* table fits naturally, no forced scroll needed */
+        white-space: normal;
+    }
+}
